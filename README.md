@@ -99,7 +99,7 @@ docker compose exec airflow airflow dags unpause epc_material_cost_pipeline
 docker compose exec airflow airflow dags trigger epc_material_cost_pipeline
 ```
 
-A full run takes about one minute. Then query the marts (any SQL client, `localhost:5433`, user/password/db `warehouse`):
+A full run takes about one minute. Unpausing also creates the most recent scheduled run (catchup is off); running both is safe because every load is idempotent. Then query the marts (any SQL client, `localhost:5433`, user/password/db `warehouse`):
 
 ```sql
 select bid_id, observation_month, escalation_pct
