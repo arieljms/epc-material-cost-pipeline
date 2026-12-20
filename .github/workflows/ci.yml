@@ -1,0 +1,85 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 7 * * 1"   # weekly live run against the real APIs
+
+jobs:
+  # Offline: unit tests + dbt build on empty raw tables. Proves the SQL
+  # compiles and every model/test runs, without depending on external APIs.
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: warehouse
+          POSTGRES_PASSWORD: warehouse
+          POSTGRES_DB: warehouse
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U warehouse"
+          --health-interval 5s --health-retries 20
+    env:
+      WAREHOUSE_HOST: localhost
+      WAREHOUSE_PORT: "5433"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - name: Unit tests
+        run: pytest -q
+        env:
+          RUN_DB_TESTS: "1"
+      - name: Create raw schema
+        run: python -m ingestion.init_db
+      - name: dbt build (empty raw layer)
+        working-directory: dbt
+        run: dbt build --profiles-dir .
+
+  # Live: real API pull + dbt build. Runs on schedule or manual trigger only.
+  live:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: warehouse
+          POSTGRES_PASSWORD: warehouse
+          POSTGRES_DB: warehouse
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U warehouse"
+          --health-interval 5s --health-retries 20
+    env:
+      WAREHOUSE_HOST: localhost
+      WAREHOUSE_PORT: "5433"
+      # Add these as repository secrets (Settings > Secrets and variables > Actions).
+      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+      EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - name: Extract and load all sources
+        run: python -m ingestion all
+      - name: dbt build
+        working-directory: dbt
+        run: dbt build --profiles-dir .
+      - name: Charts
+        run: python reports/make_charts.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: charts
+          path: docs/*.png

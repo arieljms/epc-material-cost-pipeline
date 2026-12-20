@@ -1,0 +1,55 @@
+version: 2
+
+seeds:
+  - name: material_series
+    description: Maps each source series to an EPC material category. The business mapping lives here, not in code.
+    config:
+      column_types: {series_id: text, source: text, yoy_alert_threshold_pct: numeric}
+    columns:
+      - name: series_id
+        tests: [unique, not_null]
+      - name: source
+        tests:
+          - accepted_values:
+              arguments: {values: ['fred', 'eia']}
+      - name: material_category
+        tests:
+          - not_null
+          - accepted_values:
+              arguments: {values: ['steel_general', 'plate_structural', 'pipe', 'fabricated_structural', 'fittings', 'energy']}
+      - name: yoy_alert_threshold_pct
+        description: Absolute YoY % change that raises is_yoy_alert for this series.
+        tests: [not_null]
+      - name: value_type
+        tests:
+          - accepted_values:
+              arguments: {values: ['index', 'price']}
+
+  - name: hs_codes
+    description: HS 2012+ codes for steel pipe tracked in UN Comtrade.
+    config:
+      column_types: {hs_code: text}
+    columns:
+      - name: hs_code
+        tests: [unique, not_null]
+
+  - name: bid_escalation_formula
+    description: >
+      Illustrative price-adjustment formulas, in the common EPC form
+      P = P0 * (fixed + sum(weight_i * I_i,t / I_i,base)). Bids are made-up
+      examples to show the calculation, not real contracts.
+    config:
+      column_types: {base_month: date, series_id: text, weight: numeric}
+    tests:
+      - unique_combination_of_columns:
+          arguments: {combination_of_columns: ['bid_id', 'component']}
+    columns:
+      - name: weight
+        tests:
+          - not_null
+          - value_between:
+              arguments: {min_value: 0, max_value: 1}
+      - name: series_id
+        tests:
+          - relationships:
+              arguments: {to: ref('material_series'), field: series_id}

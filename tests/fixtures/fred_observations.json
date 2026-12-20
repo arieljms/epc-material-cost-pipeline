@@ -1,0 +1,9 @@
+{
+ "realtime_start": "2026-01-01", "realtime_end": "2026-01-01",
+ "observation_start": "2015-01-01", "units": "lin", "count": 3,
+ "observations": [
+  {"realtime_start": "2026-01-01", "realtime_end": "2026-01-01", "date": "2015-01-01", "value": "100.0"},
+  {"realtime_start": "2026-01-01", "realtime_end": "2026-01-01", "date": "2015-02-01", "value": "."},
+  {"realtime_start": "2026-01-01", "realtime_end": "2026-01-01", "date": "2015-03-01", "value": "101.5"}
+ ]
+}

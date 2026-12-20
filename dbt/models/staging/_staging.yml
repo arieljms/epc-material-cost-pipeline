@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: stg_fred__observations
+    description: FRED PPI observations cast to numeric, monthly grain.
+    tests:
+      - unique_combination_of_columns:
+          arguments: {combination_of_columns: ['series_id', 'observation_month']}
+    columns:
+      - name: series_id
+        tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('material_series'), field: series_id}
+      - name: observation_month
+        tests: [not_null]
+      - name: index_value
+        tests:
+          - not_null
+          - value_between:
+              arguments: {min_value: 1, max_value: 2000}
+
+  - name: stg_eia__spot_prices
+    description: EIA spot prices cast to numeric, monthly grain.
+    tests:
+      - unique_combination_of_columns:
+          arguments: {combination_of_columns: ['series_id', 'observation_month']}
+    columns:
+      - name: series_id
+        tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('material_series'), field: series_id}
+      - name: price_value
+        tests:
+          - not_null
+          - value_between:
+              arguments: {min_value: 0, max_value: 500}
+
+  - name: stg_comtrade__flows
+    description: Comtrade flows, aggregated rows only.
+    tests:
+      - unique_combination_of_columns:
+          arguments: {combination_of_columns: ['trade_year', 'reporter_code', 'flow_code', 'partner_code', 'hs_code']}
+    columns:
+      - name: hs_code
+        tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('hs_codes'), field: hs_code}
+      - name: trade_value_usd
+        tests:
+          - not_null
+          - value_between:
+              arguments: {min_value: 0, max_value: 100000000000}
+      - name: partner_code
+        tests:
+          - relationships:
+              arguments: {to: ref('stg_comtrade__partners'), field: partner_code}
+
+  - name: stg_comtrade__partners
+    columns:
+      - name: partner_code
+        tests: [unique, not_null]

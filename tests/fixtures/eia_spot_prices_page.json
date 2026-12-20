@@ -1,0 +1,48 @@
+{
+ "response": {
+  "total": "3",
+  "dateFormat": "YYYY-MM",
+  "frequency": "monthly",
+  "data": [
+   {
+    "units": "$/BBL",
+    "value": "47.76",
+    "period": "2015-01",
+    "series": "RBRTE",
+    "duoarea": "ZEU",
+    "process": "PF4",
+    "product": "EPCBRENT",
+    "area-name": "NA",
+    "process-name": "Spot Price FOB",
+    "product-name": "UK Brent Crude Oil",
+    "series-description": "Europe Brent Spot Price FOB (Dollars per Barrel)"
+   },
+   {
+    "units": "$/BBL",
+    "value": "47.22",
+    "period": "2015-01",
+    "series": "RWTC",
+    "duoarea": "YCUOK",
+    "process": "PF4",
+    "product": "EPCWTI",
+    "area-name": "NA",
+    "process-name": "Spot Price FOB",
+    "product-name": "WTI Crude Oil",
+    "series-description": "Cushing, OK WTI Spot Price FOB (Dollars per Barrel)"
+   },
+   {
+    "units": "$/BBL",
+    "value": "58.1",
+    "period": "2015-02",
+    "series": "RBRTE",
+    "duoarea": "ZEU",
+    "process": "PF4",
+    "product": "EPCBRENT",
+    "area-name": "NA",
+    "process-name": "Spot Price FOB",
+    "product-name": "UK Brent Crude Oil",
+    "series-description": "Europe Brent Spot Price FOB (Dollars per Barrel)"
+   }
+  ]
+ }
+}

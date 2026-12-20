@@ -1,0 +1,8 @@
+source,series_id,series_name,material_category,unit,value_type,yoy_alert_threshold_pct
+fred,WPU1017,Steel mill products,steel_general,Index 1982=100,index,10
+fred,WPU101704,"Hot rolled bars, plates and structural shapes",plate_structural,Index 1982=100,index,10
+fred,WPU101706,Steel pipe and tube,pipe,Index 1982=100,index,10
+fred,WPU107405,Fabricated structural metal,fabricated_structural,Index 1982=100,index,10
+fred,WPU107411,"Fabricated metal pipe, tube and fittings",fittings,Index 1982=100,index,10
+eia,RBRTE,Europe Brent spot price FOB,energy,USD per barrel,price,25
+eia,RWTC,Cushing OK WTI spot price FOB,energy,USD per barrel,price,25

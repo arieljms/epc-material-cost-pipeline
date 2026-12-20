@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: dim_material_series
+    description: Tracked series with material category and data coverage.
+    columns:
+      - name: series_id
+        tests: [unique, not_null]
+      - name: months_of_data
+        description: Months loaded. 0 means the source has not been ingested yet.
+
+  - name: fct_material_index_monthly
+    description: Monthly value per series with MoM, YoY, rolling average, rebased value and alert flag.
+    tests:
+      - unique_combination_of_columns:
+          arguments: {combination_of_columns: ['series_id', 'observation_month']}
+    columns:
+      - name: value_rebased
+        description: Value / first month value * 100.
+      - name: yoy_pct
+        description: Percent change vs the same month last year. Null for the first 12 months.
+      - name: is_yoy_alert
+        description: True when |yoy_pct| exceeds the series' yoy_alert_threshold_pct (from the seed).
+        tests: [not_null]
+
+  - name: fct_bid_escalation_monthly
+    description: >
+      Escalation since base month for each illustrative bid formula. Only months
+      where every indexed component has published data are included.
+    tests:
+      - unique_combination_of_columns:
+          arguments: {combination_of_columns: ['bid_id', 'observation_month']}
+    columns:
+      - name: escalation_factor
+        tests:
+          - not_null
+          - value_between:
+              arguments: {min_value: 0.3, max_value: 3}
+      - name: escalation_pct
+        tests: [not_null]
+
+  - name: fct_indonesia_pipe_imports
+    description: Indonesia steel pipe imports by origin, year and HS code (UN Comtrade).
+    tests:
+      - unique_combination_of_columns:
+          arguments: {combination_of_columns: ['trade_year', 'hs_code', 'partner_code']}
+    columns:
+      - name: partner_name
+        tests: [not_null]
+      - name: share_of_world_pct
+        tests:
+          - value_between:
+              arguments: {min_value: 0, max_value: 100.5}

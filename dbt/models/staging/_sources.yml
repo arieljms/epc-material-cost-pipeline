@@ -1,0 +1,38 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Data as delivered by the APIs, loaded by the `ingestion` package.
+    schema: raw
+    loaded_at_field: _loaded_at
+    # The pipeline runs weekly. Warn if a source has not been loaded for 8 days,
+    # error after 15 (means the DAG has been failing for two runs).
+    freshness:
+      warn_after: {count: 8, period: day}
+      error_after: {count: 15, period: day}
+    tables:
+      - name: fred_observations
+        description: FRED observations, one row per series per date. Value '.' means missing.
+        tests:
+          - unique_combination_of_columns:
+              arguments: {combination_of_columns: ['series_id', 'observation_date']}
+        columns:
+          - name: series_id
+            tests: [not_null]
+          - name: extract_method
+            tests:
+              - accepted_values:
+                  arguments: {values: ['api', 'fredgraph_csv']}
+      - name: eia_spot_prices
+        description: EIA API v2 petroleum spot prices, monthly.
+        tests:
+          - unique_combination_of_columns:
+              arguments: {combination_of_columns: ['series_id', 'period']}
+      - name: comtrade_flows
+        description: UN Comtrade annual trade flows, one row per partner and HS code.
+      - name: comtrade_partners
+        description: Comtrade reference list of partner countries/areas.
+        freshness: null
+        columns:
+          - name: partner_code
+            tests: [unique, not_null]

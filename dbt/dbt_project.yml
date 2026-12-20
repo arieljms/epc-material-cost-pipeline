@@ -1,0 +1,30 @@
+name: epc_material_cost
+version: "1.0.0"
+config-version: 2
+profile: epc_material_cost
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  epc_material_cost:
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: intermediate
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
+
+seeds:
+  epc_material_cost:
+    +schema: reference
+
+flags:
+  send_anonymous_usage_stats: false

@@ -1,0 +1,33 @@
+# What the pipeline pulls. Change this file, not the code, to add a series.
+# Material categories and bid weights live in dbt/seeds (they are business
+# mappings, not extraction settings).
+
+fred:
+  # Producer Price Index series (US BLS data, served by FRED). Index, not $.
+  observation_start: "2015-01-01"
+  series:
+    - WPU1017      # Steel mill products
+    - WPU101704    # Hot rolled bars, plates and structural shapes
+    - WPU101706    # Steel pipe and tube
+    - WPU107405    # Fabricated structural metal
+    - WPU107411    # Fabricated metal pipe, tube and fittings
+
+eia:
+  # EIA API v2, petroleum spot prices, monthly. USD per barrel.
+  route: petroleum/pri/spt
+  frequency: monthly
+  start: "2015-01"
+  series:
+    - RBRTE        # Europe Brent spot price FOB
+    - RWTC         # Cushing, OK WTI spot price FOB
+
+comtrade:
+  # UN Comtrade, annual goods trade. 360 = Indonesia, M = imports.
+  reporter_code: 360
+  flow_code: M
+  frequency: A
+  start_year: 2015
+  hs_codes:
+    - "7304"       # Seamless tubes, pipes and hollow profiles of iron/steel
+    - "7305"       # Other tubes and pipes, external diameter > 406.4 mm (welded)
+    - "7306"       # Other tubes, pipes and hollow profiles (welded, smaller)

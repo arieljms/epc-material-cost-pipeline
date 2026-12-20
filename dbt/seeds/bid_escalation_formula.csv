@@ -1,0 +1,10 @@
+bid_id,bid_name,base_month,component,series_id,weight
+BID-2021-JKT,Illustrative offshore jacket fabrication bid,2021-01-01,fixed,,0.30
+BID-2021-JKT,Illustrative offshore jacket fabrication bid,2021-01-01,plate_structural,WPU101704,0.30
+BID-2021-JKT,Illustrative offshore jacket fabrication bid,2021-01-01,fabricated_structural,WPU107405,0.25
+BID-2021-JKT,Illustrative offshore jacket fabrication bid,2021-01-01,pipe,WPU101706,0.10
+BID-2021-JKT,Illustrative offshore jacket fabrication bid,2021-01-01,energy,RBRTE,0.05
+BID-2024-PIPE,Illustrative onshore pipeline spool bid,2024-01-01,fixed,,0.35
+BID-2024-PIPE,Illustrative onshore pipeline spool bid,2024-01-01,pipe,WPU101706,0.40
+BID-2024-PIPE,Illustrative onshore pipeline spool bid,2024-01-01,fittings,WPU107411,0.15
+BID-2024-PIPE,Illustrative onshore pipeline spool bid,2024-01-01,energy,RBRTE,0.10
