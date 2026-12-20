@@ -62,7 +62,7 @@ To use it you need clean, current index series, a base month per bid, and the ma
 - **No silent wrong numbers.** `fct_bid_escalation_monthly` only reports a month when *every* indexed component of the formula has data for it. A singular test asserts escalation is exactly 0% at the base month, another that bid weights sum to 1, another that every bid's base month exists in its series.
 - **Parallel-safe schema setup.** The three extract tasks start at the same time. On a fresh database their `CREATE TABLE IF NOT EXISTS` statements collided in Postgres' catalog (found in a clean-install test run), so schema creation now takes a Postgres advisory lock; `tests/test_schema_race.py` reproduces the race with 6 threads.
 - **Every load is audited** in `raw._ingestion_runs` (source, start/end, status, rows, error message).
-- **Tests:** 10 pytest tests and 54 dbt data tests (`unique`, `not_null`, `relationships`, `accepted_values`, plus two in-house generic tests, `unique_combination_of_columns` and `value_between`, so the project needs no external dbt packages).
+- **Tests:** 10 pytest tests and 55 dbt data tests (`unique`, `not_null`, `relationships`, `accepted_values`, plus two in-house generic tests, `unique_combination_of_columns` and `value_between`, so the project needs no external dbt packages).
 - **Secrets** stay in `.env` (git-ignored). `.env.example` documents every variable.
 
 ## Sample output
