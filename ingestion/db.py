@@ -84,7 +84,18 @@ def connect():
         yield conn
 
 
+SCHEMA_LOCK_ID = 727001  # arbitrary, app-wide constant
+
+
 def ensure_schema(conn) -> None:
+    """Create raw tables if missing.
+
+    The three extract tasks start in parallel. On a fresh database, concurrent
+    CREATE ... IF NOT EXISTS statements can still collide in Postgres'
+    catalog (UniqueViolation on pg_type), so serialise them with a
+    transaction-level advisory lock.
+    """
+    conn.execute("select pg_advisory_xact_lock(%s)", (SCHEMA_LOCK_ID,))
     conn.execute(DDL)
     conn.commit()
 

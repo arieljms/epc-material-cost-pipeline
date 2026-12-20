@@ -49,7 +49,7 @@ To use it you need clean, current index series, a base month per bid, and the ma
 | `dags/epc_material_cost_pipeline.py` | Airflow DAG: 3 extract tasks → `dbt build` → `dbt source freshness`. |
 | `dbt/` | dbt project: sources, staging, intermediate, marts, seeds, tests. |
 | `dbt/seeds/` | Business mappings: series → material category, HS codes, illustrative bid formulas. |
-| `tests/` | pytest: parsers (with captured API responses), EIA pagination, upsert idempotency. |
+| `tests/` | pytest: parsers (with captured API responses), EIA pagination, upsert idempotency, parallel schema creation. |
 | `reports/make_charts.py` | Renders the PNG charts below from the marts. |
 | `.github/workflows/ci.yml` | CI: unit tests + `dbt build` on every push; weekly live run against real APIs. |
 
@@ -60,8 +60,9 @@ To use it you need clean, current index series, a base month per bid, and the ma
 - **Quota handling.** The Comtrade public endpoint allows one period per call and roughly one call per second. The extractor loops year by year with a pause, and the shared HTTP session retries 429/5xx with exponential backoff and honours `Retry-After`.
 - **Late data is tolerated, not hidden.** Comtrade publishes Indonesia with a lag; an empty year is logged and skipped. In the DAG, `dbt_build` runs even if one source failed (`trigger_rule=all_done`), so marts stay usable from the last good load, the failed task stays red, and `dbt source freshness` fails the run once a source is more than 15 days stale.
 - **No silent wrong numbers.** `fct_bid_escalation_monthly` only reports a month when *every* indexed component of the formula has data for it. A singular test asserts escalation is exactly 0% at the base month, another that bid weights sum to 1, another that every bid's base month exists in its series.
+- **Parallel-safe schema setup.** The three extract tasks start at the same time. On a fresh database their `CREATE TABLE IF NOT EXISTS` statements collided in Postgres' catalog (found in a clean-install test run), so schema creation now takes a Postgres advisory lock; `tests/test_schema_race.py` reproduces the race with 6 threads.
 - **Every load is audited** in `raw._ingestion_runs` (source, start/end, status, rows, error message).
-- **Tests:** 9 pytest tests and 54 dbt data tests (`unique`, `not_null`, `relationships`, `accepted_values`, plus two in-house generic tests, `unique_combination_of_columns` and `value_between`, so the project needs no external dbt packages).
+- **Tests:** 10 pytest tests and 54 dbt data tests (`unique`, `not_null`, `relationships`, `accepted_values`, plus two in-house generic tests, `unique_combination_of_columns` and `value_between`, so the project needs no external dbt packages).
 - **Secrets** stay in `.env` (git-ignored). `.env.example` documents every variable.
 
 ## Sample output
@@ -115,7 +116,7 @@ pip install -r requirements-dev.txt
 python -m ingestion all                              # or: fred | eia | comtrade
 cd dbt && dbt build --profiles-dir . && cd ..
 python reports/make_charts.py
-RUN_DB_TESTS=1 pytest -q
+RUN_DB_TESTS=1 pytest -q                             # add ALLOW_DROP_RAW=1 to also run the race test (drops raw schema)
 ```
 
 A `Makefile` wraps these (`make up`, `make trigger`, `make local-run`, `make test`).

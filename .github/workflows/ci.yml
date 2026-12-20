@@ -38,6 +38,7 @@ jobs:
         run: pytest -q
         env:
           RUN_DB_TESTS: "1"
+          ALLOW_DROP_RAW: "1"   # CI database is throwaway
       - name: Create raw schema
         run: python -m ingestion.init_db
       - name: dbt build (empty raw layer)
