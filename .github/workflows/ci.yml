@@ -9,8 +9,7 @@ on:
     - cron: "0 7 * * 1"   # weekly live run against the real APIs
 
 jobs:
-  # Offline: unit tests + dbt build on empty raw tables. Proves the SQL
-  # compiles and every model/test runs, without depending on external APIs.
+  # Offline: unit tests + dbt build on empty raw tables.
   test:
     runs-on: ubuntu-latest
     services:
@@ -38,14 +37,14 @@ jobs:
         run: pytest -q
         env:
           RUN_DB_TESTS: "1"
-          ALLOW_DROP_RAW: "1"   # CI database is throwaway
+          ALLOW_DROP_RAW: "1"
       - name: Create raw schema
         run: python -m ingestion.init_db
       - name: dbt build (empty raw layer)
         working-directory: dbt
         run: dbt build --profiles-dir .
 
-  # Live: real API pull + dbt build. Runs on schedule or manual trigger only.
+  # Live: real API pull, schedule or manual trigger only.
   live:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
@@ -63,7 +62,7 @@ jobs:
     env:
       WAREHOUSE_HOST: localhost
       WAREHOUSE_PORT: "5433"
-      # Add these as repository secrets (Settings > Secrets and variables > Actions).
+      # Repository secrets
       FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
       EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
     steps:

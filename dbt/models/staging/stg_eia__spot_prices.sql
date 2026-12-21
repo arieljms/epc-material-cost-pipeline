@@ -1,4 +1,3 @@
--- EIA monthly spot prices; period comes as 'YYYY-MM'.
 select
     series_id,
     to_date(period, 'YYYY-MM')                    as observation_month,

@@ -1,8 +1,4 @@
-"""Render README charts from the marts (static PNGs in docs/).
-
-Usage: python reports/make_charts.py   (reads WAREHOUSE_* env vars)
-A chart whose mart is empty (e.g. FRED not loaded yet) is skipped with a note.
-"""
+"""Render the README charts (docs/*.png) from the marts. Empty marts are skipped."""
 import sys
 from pathlib import Path
 
@@ -16,7 +12,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from ingestion.config import warehouse_dsn  # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "docs"
-# Categorical slots in fixed order (validated default palette), never cycled.
 SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2"]
 TEXT, TEXT2, GRID = "#191919", "#666666", "#e6e6e6"
 

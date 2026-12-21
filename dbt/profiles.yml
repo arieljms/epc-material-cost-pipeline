@@ -1,4 +1,4 @@
-# Credentials come from environment variables (see .env.example). Nothing secret here.
+# Credentials come from environment variables.
 epc_material_cost:
   target: dev
   outputs:

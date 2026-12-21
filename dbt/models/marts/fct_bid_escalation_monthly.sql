@@ -1,9 +1,5 @@
--- Escalation of each (illustrative) bid since its base month, using the usual
--- EPC price-adjustment formula:
---   factor_t = fixed + sum_i( weight_i * index_i,t / index_i,base )
---   escalation_pct = (factor_t - 1) * 100
--- A month is reported only when every indexed component has data for it,
--- so a late-published series never produces a silently wrong number.
+-- factor_t = fixed + sum_i(weight_i * index_i,t / index_i,base)
+-- Months are reported only when every indexed component has data.
 with formula as (
     select * from {{ ref('bid_escalation_formula') }}
 ),

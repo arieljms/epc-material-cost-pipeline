@@ -1,9 +1,4 @@
-"""CLI: python -m ingestion [fred|eia|comtrade|all]
-
-Each source is loaded in its own run, logged in raw._ingestion_runs.
-Airflow calls the same `run_source` function, so local runs and DAG runs
-behave identically.
-"""
+"""CLI: python -m ingestion [fred|eia|comtrade|all]. Airflow calls the same run_source()."""
 import argparse
 import logging
 import sys

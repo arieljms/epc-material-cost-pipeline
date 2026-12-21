@@ -5,8 +5,7 @@ sources:
     description: Data as delivered by the APIs, loaded by the `ingestion` package.
     schema: raw
     loaded_at_field: _loaded_at
-    # The pipeline runs weekly. Warn if a source has not been loaded for 8 days,
-    # error after 15 (means the DAG has been failing for two runs).
+    # Weekly pipeline: error after two missed runs.
     freshness:
       warn_after: {count: 8, period: day}
       error_after: {count: 15, period: day}

@@ -13,7 +13,6 @@ def load_sources() -> dict:
 
 
 def warehouse_dsn() -> str:
-    """Postgres connection string for the warehouse, built from env vars."""
     return (
         f"host={os.getenv('WAREHOUSE_HOST', 'localhost')} "
         f"port={os.getenv('WAREHOUSE_PORT', '5433')} "

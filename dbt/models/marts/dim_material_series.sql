@@ -1,4 +1,3 @@
--- One row per tracked series, with coverage so users know how current it is.
 select
     m.series_id,
     m.source,

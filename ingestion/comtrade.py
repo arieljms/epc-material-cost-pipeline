@@ -1,11 +1,7 @@
-"""UN Comtrade extractor (Indonesia imports of steel pipe, HS 7304/7305/7306).
+"""UN Comtrade extractor: Indonesia steel pipe imports (HS 7304-7306).
 
-Without COMTRADE_API_KEY it uses the public preview endpoint, which allows one
-period per call and up to 500 records, so it loops year by year. With a key it
-uses the full data endpoint (same response shape).
-
-Comtrade publishes Indonesia's data with a lag. A year that returns zero rows is
-skipped with a log line instead of failing the run.
+The public preview endpoint allows one period per call, so it loops year by year.
+Years not published yet return no rows and are skipped.
 """
 import logging
 import os

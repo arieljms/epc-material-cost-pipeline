@@ -1,4 +1,4 @@
-"""EIA caps responses at 5,000 rows; check the extractor walks every page."""
+"""The EIA extractor must walk every page."""
 from ingestion import eia
 
 CFG = {"route": "petroleum/pri/spt", "frequency": "monthly", "start": "2015-01", "series": ["RBRTE"]}

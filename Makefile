@@ -1,4 +1,3 @@
-# Shortcuts. On Windows without make, run the commands after each target by hand.
 COMPOSE = docker compose
 RUN_DAG = $(COMPOSE) exec airflow airflow dags
 

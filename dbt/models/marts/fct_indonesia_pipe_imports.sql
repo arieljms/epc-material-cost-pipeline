@@ -1,5 +1,3 @@
--- Indonesia's annual steel pipe imports (HS 7304-7306) by origin country,
--- with share of the world total and implied unit value (USD/kg).
 with flows as (
     select * from {{ ref('stg_comtrade__flows') }}
 ),

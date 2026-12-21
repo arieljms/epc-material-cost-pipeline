@@ -1,10 +1,4 @@
-"""Raw-layer tables and idempotent upserts.
-
-Raw tables keep values as the API sent them (text), plus the full JSON record
-where useful. Casting and cleaning happen later in dbt staging models. Every
-table has a natural primary key, so re-running a load updates rows instead of
-duplicating them.
-"""
+"""Raw-layer DDL and idempotent upserts. Values stay as delivered; dbt staging casts them."""
 import json
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -84,17 +78,12 @@ def connect():
         yield conn
 
 
-SCHEMA_LOCK_ID = 727001  # arbitrary, app-wide constant
+SCHEMA_LOCK_ID = 727001
 
 
 def ensure_schema(conn) -> None:
-    """Create raw tables if missing.
-
-    The three extract tasks start in parallel. On a fresh database, concurrent
-    CREATE ... IF NOT EXISTS statements can still collide in Postgres'
-    catalog (UniqueViolation on pg_type), so serialise them with a
-    transaction-level advisory lock.
-    """
+    # Parallel extract tasks can collide on CREATE ... IF NOT EXISTS on a fresh
+    # database (UniqueViolation on pg_type), so serialise with an advisory lock.
     conn.execute("select pg_advisory_xact_lock(%s)", (SCHEMA_LOCK_ID,))
     conn.execute(DDL)
     conn.commit()

@@ -1,5 +1,4 @@
--- Annual Indonesia imports by partner and HS code.
--- partner_code 0 is "World" (the total), kept but flagged so marts can choose.
+-- partner_code 0 is the World total, kept but flagged.
 select
     cast(period as int)                           as trade_year,
     reporter_code,
@@ -11,8 +10,7 @@ select
     nullif(net_wgt, 0)                            as net_weight_kg,
     _loaded_at                                    as loaded_at
 from {{ source('raw', 'comtrade_flows') }}
--- Keep only the fully aggregated rows (all customs procedures, all transport
--- modes, no second partner) to avoid double counting.
+-- Aggregated rows only, to avoid double counting.
 where customs_code = 'C00'
   and mot_code = 0
   and partner2_code = 0

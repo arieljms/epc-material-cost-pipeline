@@ -1,9 +1,4 @@
-"""EIA API v2 extractor (Brent and WTI monthly spot prices).
-
-EIA returns at most 5,000 rows per request, so this pages through results with
-`offset`/`length` until it has `response.total` rows.
-EIA_API_KEY falls back to EIA's public DEMO_KEY, which works but is rate limited.
-"""
+"""EIA API v2 extractor (Brent, WTI monthly spot). Pages through results, max 5,000 rows per request."""
 import logging
 import os
 

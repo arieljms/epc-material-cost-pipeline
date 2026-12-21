@@ -1,5 +1,4 @@
-{#- Fails if any combination of the given columns appears more than once.
-    Written in-house so the project needs no external dbt packages. -#}
+{#- In-house so the project needs no dbt packages. -#}
 {% test unique_combination_of_columns(model, combination_of_columns) %}
 select {{ combination_of_columns | join(', ') }}, count(*) as n
 from {{ model }}

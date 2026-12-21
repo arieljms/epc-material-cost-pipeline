@@ -1,6 +1,5 @@
--- If a bid's base month is missing from any of its series, the mart would
--- silently drop that bid. Fail loudly instead.
--- Only checked for sources that have been loaded (see dim_material_series).
+-- A missing base month would silently drop the bid from the mart.
+-- Only checked for series that have been loaded.
 select f.bid_id, f.series_id, f.base_month
 from {{ ref('bid_escalation_formula') }} f
 inner join {{ ref('dim_material_series') }} d

@@ -1,9 +1,7 @@
-# What the pipeline pulls. Change this file, not the code, to add a series.
-# Material categories and bid weights live in dbt/seeds (they are business
-# mappings, not extraction settings).
+# Series to pull. Material categories and bid weights live in dbt/seeds.
 
 fred:
-  # Producer Price Index series (US BLS data, served by FRED). Index, not $.
+  # US Producer Price Indexes (BLS data via FRED)
   observation_start: "2015-01-01"
   series:
     - WPU1017      # Steel mill products
@@ -13,7 +11,7 @@ fred:
     - WPU107411    # Fabricated metal pipe, tube and fittings
 
 eia:
-  # EIA API v2, petroleum spot prices, monthly. USD per barrel.
+  # Petroleum spot prices, USD/bbl
   route: petroleum/pri/spt
   frequency: monthly
   start: "2015-01"
@@ -22,7 +20,7 @@ eia:
     - RWTC         # Cushing, OK WTI spot price FOB
 
 comtrade:
-  # UN Comtrade, annual goods trade. 360 = Indonesia, M = imports.
+  # 360 = Indonesia, M = imports
   reporter_code: 360
   flow_code: M
   frequency: A

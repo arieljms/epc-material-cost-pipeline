@@ -1,7 +1,4 @@
--- Monthly series values with month-over-month and year-over-year change,
--- a value rebased to the series' first month (= 100) so indexes and $ prices
--- can share a chart, and an alert flag when YoY moves past the category's
--- threshold (seed material_series: 10% for steel, 25% for volatile energy).
+-- Rebased to first month = 100 so indexes and USD prices share one scale.
 with base as (
     select
         *,

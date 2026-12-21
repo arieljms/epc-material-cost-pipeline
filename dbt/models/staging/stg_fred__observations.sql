@@ -1,5 +1,4 @@
--- One row per FRED series per month, numeric value.
--- Missing values are '.' in the API and empty in fredgraph.csv; both dropped.
+-- Missing values: '.' in the API, empty in fredgraph.csv.
 select
     series_id,
     cast(observation_date as date)                as observation_month,

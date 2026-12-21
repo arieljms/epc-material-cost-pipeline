@@ -1,8 +1,4 @@
-"""Loading the same rows twice must not create duplicates.
-
-Needs a reachable Postgres (the docker-compose one or CI's service), so it is
-skipped unless RUN_DB_TESTS=1.
-"""
+"""Loading the same rows twice must not create duplicates. Needs Postgres (RUN_DB_TESTS=1)."""
 import os
 
 import pytest
@@ -23,7 +19,7 @@ def test_upsert_twice_same_row_count():
         db.ensure_schema(conn)
         try:
             db.upsert(conn, fred.TABLE, fred.COLUMNS, fred.KEY, rows)
-            rows[1]["value"] = "2.5"  # a revised value
+            rows[1]["value"] = "2.5"
             db.upsert(conn, fred.TABLE, fred.COLUMNS, fred.KEY, rows)
             got = conn.execute(
                 "select observation_date, value from raw.fred_observations "

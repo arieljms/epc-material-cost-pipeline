@@ -1,10 +1,7 @@
-"""FRED extractor (US Producer Price Index series for steel products).
+"""FRED extractor (US PPI steel series).
 
-Two ways in:
-- With FRED_API_KEY set: the official API, series/observations endpoint (JSON).
-- Without a key: the public `fredgraph.csv` download used by the FRED website.
-  Handy for a first run, but FRED may block it from cloud/datacenter IPs,
-  so the API key is the reliable path.
+Uses the API when FRED_API_KEY is set, otherwise the public fredgraph.csv
+download, which FRED may block from some networks.
 """
 import csv
 import io

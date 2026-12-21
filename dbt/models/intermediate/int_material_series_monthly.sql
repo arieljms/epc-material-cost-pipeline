@@ -1,5 +1,4 @@
--- All price/index series in one long table: one row per series per month,
--- with the material category from the seed mapping.
+-- One row per series per month, with material category from the seed.
 with fred as (
     select series_id, observation_month, index_value as value
     from {{ ref('stg_fred__observations') }}
